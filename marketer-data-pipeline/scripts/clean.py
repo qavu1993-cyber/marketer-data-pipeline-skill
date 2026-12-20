@@ -2,7 +2,7 @@ import csv
 from datetime import date
 from pathlib import Path
 
-source = sorted(Path("raw").iterdir())[-1] / "daily.csv"
+source = sorted(Path("raw").glob("*/daily.csv"))[-1]
 rows, bad, seen = [], [], set()
 
 with open(source, encoding="utf-8-sig", newline="") as f:
